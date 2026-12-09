@@ -525,6 +525,9 @@ def export_data(fmt: str):
         headers={"Content-Disposition": f"attachment; filename=learning_path_{user['id']}.json"},
     )
 
-
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", debug=True, port=5003)
+    init_db()
+    app.run(
+        host="0.0.0.0",
+        port=int(os.environ.get("PORT", 5003))
+    )
